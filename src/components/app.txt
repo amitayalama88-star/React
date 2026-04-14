@@ -1,0 +1,218 @@
+import Greet, {Contact} from "./components/Greet";
+import Parent from "./components/Parent";
+function App() {
+  // let user = <h1>nitish</h1>
+  let userName = "Sandeep"
+  return (
+    <>
+      <h1>hello and welcome</h1>
+      <p>this is a paragraph</p>
+      
+      <Parent name ={userName} id ={1} course ={os}/>
+   
+    </>
+  )
+}
+// function Greet(){
+//   return(
+//     <h1> this is the greet component</h1>
+//   )
+// }
+export default App;
+
+
+
+import React from 'react'
+import Child from './Child'
+
+function Parent({name, id, course}) {
+    // console.log(props)
+  return (
+    <div>
+      <h1> this is the parent compoenents</h1>
+      {/* <h4>Name: {props.name}</h4>
+      <h4>Id: {props.id}</h4> */}
+      {/* <Child name = {props.name} id = {props.id} course =(props.course}/>
+      
+      */}
+      {/* <h4>Name: {name}</h4>
+      <h3>Id: {id}</h3>
+      <h3>Course: {course}</h3> */}
+      <Child name={name} Id={id} Course = {course}/>
+    </div>
+  )
+}
+
+export default Parent
+
+
+import React from 'react'
+
+function Child(name, id, course) {
+  return (
+    <div>
+      <h1>this is the child component</h1>
+      {/* <h3> Name: {props.name}</h3>
+      <h3>Id: {props.id}</h3> */}
+      {/* e: {props.name}</h3> */}
+      <h3>Name: {name}</h3>
+      <h3>Id: {id}</h3>
+      <h3>Course: {course}</h3>
+      <Aother name ={name}/>
+
+    </div>
+  )
+}
+
+export default Child
+
+
+
+//// children
+
+import React from 'react'
+import Info from './components/Info'
+
+
+function App() {
+  return (
+    <div>
+      <Info color={"orange"}>
+        <h2>Diksha</h2>
+        <h5>Im a software dev</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ex velit voluptatum nulla asperiores cumque nemo explicabo qui repellat labore excepturi, porro vitae? Delectus, necessitatibus cum nemo consequatur fugiat incidunt laboriosam.</p>
+      </Info>
+      <Info>
+        <h2>lama</h2>
+        <h5>Im a software dev</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ex velit voluptatum nulla asperiores cumque nemo explicabo qui repellat labore excepturi, porro vitae? Delectus, necessitatibus cum nemo consequatur fugiat incidunt laboriosam.</p>
+      </Info>
+      <Info>
+        <h2>Sandeep</h2>
+        <h5>Im a software dev</h5>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ex velit voluptatum nulla asperiores cumque nemo explicabo qui repellat labore excepturi, porro vitae? Delectus, necessitatibus cum nemo consequatur fugiat incidunt laboriosam.</p>
+      </Info>
+
+    </div>
+  )
+}
+
+export default App
+
+
+import React from 'react'
+
+function Info({children, color}) {
+    return (
+        <div style ={{color:color, backgroundColor:"aquamarine", border:"4px solid black"}}>
+            {/* <h1> Info: </h1> */}
+            {children}
+        </div>
+    )
+}
+
+export default Info
+
+
+////
+
+import React from 'react'
+
+function App() {
+  function greet(name){
+    alert("hey how are you" + name)
+  }
+  return (
+    <div>
+      <button onClick={()=>greet("Lama")}>Greetings</button>
+    </div>
+  )
+}
+
+export default App
+
+
+//use state
+
+import React, {useState} from 'react'
+
+function App() {
+  let[phone, setPhone] = useState("iPhone")
+  let changePhone = ()=>{
+    setPhone("Nothing Phone")
+  }
+  return (
+    <div>
+      <button onClick={changePhone}>Change Phone</button>
+      <h3>Phone: {phone}</h3>
+      
+    </div>
+  )
+}
+
+export default App
+
+
+//condtional rendering
+
+import React, { useState } from 'react'
+import Counter from './components/Counter'
+import Sandeep from './components/Sandeep'
+
+function App() {
+  let [show, setShow] = useState(true)
+  return (
+    <div>
+      <h1> Toggling</h1>
+      <button onClick={()=>setShow(!show)}>toggle</button>
+      {/* {
+        show?<h1>hello and Welcome to Conditional Rendering</h1>:null
+        
+      } */}
+      {
+        show?<Sandeep/>:null
+      }
+      
+     
+
+      {/* <Counter/> */}
+      
+    </div>
+  )
+}
+
+export default App
+
+
+//multiple conditional rendering
+
+
+import React, {useState} from 'react'
+
+function App() {
+  let[count, setCount] = useState(0)
+  return (
+    <div>
+      <button onClick={()=>setCount(count+1)}>Update</button>
+      <h3>Count:{count}</h3>
+      {
+        count==1?<h1>Sunday</h1>
+        :count==2?<h1>monday</h1>
+
+        :count==3?<h1>tuesday</h1>
+
+        :count==4?<h1>thrus</h1>
+
+        :count==5?<h1>frii</h1>
+
+        :count==6?<h1>sat</h1>
+
+        :count==7?<h1>monday</h1>
+        :<h1>count has ended</h1>
+
+      }
+    </div>
+  )
+}
+
+export default App
